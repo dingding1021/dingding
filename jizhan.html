@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WiFi全网科普｜光猫/网关/路由器/服务器/WiFi1-WiFi6详解</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        :root {
+            --main-orange: #ff9500;
+            --light-orange: #ffb84d;
+            --dark-orange: #e67700;
+            --bg-light: #fffbf5;
+            --text-dark: #222;
+            --text-gray: #666;
+            --card-bg: #ffffff;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+        /* 头部导航 */
+        header {
+            background: linear-gradient(135deg, var(--main-orange), var(--dark-orange));
+            color: white;
+            padding: 1rem 20px;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(255,149,0,0.3);
+        }
+        .header-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        .menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        nav ul {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        /* 容器通用 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        .banner {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(rgba(255,149,0,0.1), rgba(255,184,77,0.15));
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        .banner h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--dark-orange);
+            margin-bottom: 12px;
+        }
+        .banner p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* 卡片模块 */
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 50px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(255,149,0,0.12);
+            border-left: 6px solid var(--main-orange);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card h3 {
+            color: var(--dark-orange);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card p {
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+        /* WiFi世代折叠面板 */
+        .wifi-section h2, .g-section h2 {
+            color: var(--dark-orange);
+            margin: 40px 0 20px;
+            border-bottom: 3px solid var(--light-orange);
+            padding-bottom: 8px;
+        }
+        .wifi-item, .g-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(255,149,0,0.08);
+        }
+        .wifi-title, .g-title {
+            background-color: var(--light-orange);
+            padding: 14px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wifi-content, .g-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .wifi-content-inner, .g-content-inner {
+            padding: 16px 0;
+            color: var(--text-gray);
+        }
+        .wifi-item.active .wifi-content, .g-item.active .g-content {
+            max-height: 800px;
+        }
+        /* 参数对比表格 */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        th, td {
+            border: 1px solid #ffe0b2;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: var(--main-orange);
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #fff3e0;
+        }
+        /* 底部 */
+        footer {
+            background-color: var(--dark-orange);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            nav ul {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                width: 100%;
+                background: var(--dark-orange);
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+                display: none;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .card-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-wrap">
+            <div class="logo">📶 WiFi全知识科普站</div>
+            <div class="menu-btn" id="menuBtn">☰</div>
+            <nav id="navMenu">
+                <ul>
+                    <li><a href="#device">网络设备科普</a></li>
+                    <li><a href="#wifi">WiFi1-WiFi6详解</a></li>
+                    <li><a href="#compare">WiFi参数对比</a></li>
+                    <li><a href="#g">1G-5G发展史</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="banner">
+            <h1>WiFi与家庭网络完整科普指南</h1>
+            <p>一文看懂光猫、网关、路由器、服务器核心工作原理，完整梳理WiFi1至WiFi6无线标准迭代区别，橙黄色轻量化科普页面，手机电脑完美适配</p>
+        </div>
+
+        <!-- 第一部分：网络硬件科普 -->
+        <section id="device">
+            <h2 style="color: var(--dark-orange); margin-bottom:24px; font-size:1.6rem;">一、家庭网络四大核心设备工作原理</h2>
+            <div class="card-group">
+                <!-- 光猫 -->
+                <div class="card">
+                    <h3>🔌 光猫（光调制解调器 ONU）</h3>
+                    <p><strong>核心作用：光电信号转换器</strong></p>
+                    <p>运营商光纤入户传输的是光信号，电脑/手机只能识别电信号，光猫负责双向转换：</p>
+                    <p>1. 下行：光纤光信号 → 网络电信号，分给设备上网</p>
+                    <p>2. 上行：设备发出的电信号 → 光信号传回运营商机房</p>
+                    <p>补充：单纯光猫仅提供拨号通道，自带WiFi性能极差，不适合全屋覆盖。</p>
+                </div>
+                <!-- 网关 -->
+                <div class="card">
+                    <h3>🌐 网关（家庭网关）</h3>
+                    <p><strong>核心作用：网络出入口翻译官</strong></p>
+                    <p>网关是不同网络之间的桥梁，家用场景分为两种：</p>
+                    <p>1. 光猫一体机：运营商赠送带路由功能的光猫=光猫+网关</p>
+                    <p>2. 独立路由器：专业路由器作为局域网网关</p>
+                    <p>工作逻辑：内网设备（手机电视）访问互联网时，网关转换内外网IP地址，实现数据互通，同时做基础防火墙隔离外网攻击。</p>
+                </div>
+                <!-- 路由器 -->
+                <div class="card">
+                    <h3>📡 无线路由器</h3>
+                    <p><strong>核心作用：无线信号分发+局域网管理</strong></p>
+                    <p>1. 接收光猫传来的网络，发射WiFi无线信号，供手机平板无线连接</p>
+                    <p>2. 分配内网IP，管理家中所有联网设备，实现设备局域网互传（投屏、共享文件）</p>
+                    <p>3. 高级路由支持双频WiFi、Mesh组网、带宽限速、端口转发等功能</p>
+                    <p>提示：光猫拨号性能弱，建议改为桥接模式，路由器拨号，网络更稳定。</p>
+                </div>
+                <!-- 服务器 -->
+                <div class="card">
+                    <h3>🖥️ 服务器</h3>
+                    <p><strong>核心作用：网络数据存储与服务提供终端</strong></p>
+                    <p>服务器是24小时不间断运行的高性能计算机，分为两类：</p>
+                    <p>1. 外网服务器：网站、视频、游戏服务器，我们上网时访问远端机房服务器获取数据</p>
+                    <p>2. 家用NAS服务器：家庭私有存储服务器，存放照片、文件，局域网随时读取</p>
+                    <p>工作原理：持续监听网络请求，接收客户端（手机电脑）指令，返回对应数据，支持多设备同时连接。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分 WiFi1~WiFi6 详细介绍 -->
+        <section id="wifi" class="wifi-section">
+            <h2>二、WiFi 1 ~ WiFi 6 全代标准详解（折叠查看）</h2>
+            <div class="wifi-item">
+                <div class="wifi-title">WiFi 1 (802.11b) <span>+</span></div>
+                <div class="wifi-content">
+                    <div class="wifi-content-inner">
+                        <p>发布时间：1999年</p>
+                        <p>频段：2.4GHz</p>
+                        <p>最高速率：11Mbps</p>
+                        <p>说明：初代民用WiFi，速率极低，仅能简单浏览文字网页，穿墙差，目前已完全淘汰。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="wifi-item">
+                <div class="wifi-title">WiFi 2 (802.11a) <span>+</span></div>
+                <div class="wifi-content">
+                    <div class="wifi-content-inner">
+                        <p>发布时间：1999年</p>
+                        <p>频段：5GHz</p>
+                        <p>最高速率：54Mbps</p>
+                        <p>说明：首款5GHz标准，速度比11b更快，但硬件成本高、穿墙弱，没有普及。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="wifi-item">
+                <div class="wifi-title">WiFi 3 (802.11g) <span>+</span></div>
+                <div class="wifi-content">
+                    <div class="wifi-content-inner">
+                        <p>发布时间：2003年</p>
+                        <p>频段：2.4GHz</p>
+                        <p>最高速率：54Mbps</p>
+                        <p>说明：兼容WiFi1，速度提升，早年笔记本、老式路由器主流标准，2.4GHz干扰大，多设备卡顿。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="wifi-item">
+                <div class="wifi-title">WiFi 4 (802.11n) <span>+</span></div>
+                <div class="wifi-content">
+                    <div class="wifi-content-inner">
+                        <p>发布时间：2009年</p>
+                        <p>频段：2.4GHz / 5GHz 双频</p>
+                        <p>最高速率：600Mbps</p>
+                        <p>核心技术：MIMO多天线技术，多设备同时传输，真正普及家用双频WiFi，至今部分老旧设备仍在使用。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="wifi-item">
+                <div class="wifi-title">WiFi 5 (802.11ac) <span>+</span></div>
+                <div class="wifi-content">
+                    <div class="wifi-content-inner">
+                        <p>发布时间：2014年</p>
+                        <p>频段：仅5GHz</p>
+                        <p>最高速率：3.5Gbps</p>
+                        <p>核心技术：宽信道、256QAM调制，高速传输，适合4K视频，但不支持2.4GHz，远距离穿墙能力差。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="wifi-item">
+                <div class="wifi-title">WiFi 6 (802.11ax) <span>+</span></div>
+                <div class="wifi-content">
+                    <div class="wifi-content-inner">
+                        <p>发布时间：2019年</p>
+                        <p>频段：2.4GHz + 5GHz 双频</p>
+                        <p>最高速率：9.6Gbps</p>
+                        <p>核心技术：OFDMA、MU-MIMO、TWT省电技术，多设备同时连接不卡顿，延迟更低，手机、智能家居首选标准。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三部分 参数对比表格 -->
+        <section id="compare">
+            <h2 style="color: var(--dark-orange); margin:40px 0 20px; border-bottom:3px solid var(--light-orange); padding-bottom:8px;">三、WiFi历代标准参数对比表</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>版本</th>
+                        <th>标准代号</th>
+                        <th>可用频段</th>
+                        <th>理论最高速率</th>
+                        <th>核心特点</th>
+                    </tr>
+                    <tr>
+                        <td>WiFi1</td>
+                        <td>802.11b</td>
+                        <td>2.4GHz</td>
+                        <td>11Mbps</td>
+                        <td>初代WiFi，速度极低</td>
+                    </tr>
+                    <tr>
+                        <td>WiFi2</td>
+                        <td>802.11a</td>
+                        <td>5GHz</td>
+                        <td>54Mbps</td>
+                        <td>首款5G标准，未普及</td>
+                    </tr>
+                    <tr>
+                        <td>WiFi3</td>
+                        <td>802.11g</td>
+                        <td>2.4GHz</td>
+                        <td>54Mbps</td>
+                        <td>兼容WiFi1，早年主流</td>
+                    </tr>
+                    <tr>
+                        <td>WiFi4</td>
+                        <td>802.11n</td>
+                        <td>2.4G/5G</td>
+                        <td>600Mbps</td>
+                        <td>MIMO多天线，双频普及</td>
+                    </tr>
+                    <tr>
+                        <td>WiFi5</td>
+                        <td>802.11ac</td>
+                        <td>5GHz</td>
+                        <td>3.5Gbps</td>
+                        <td>高速5G，穿墙弱</td>
+                    </tr>
+                    <tr>
+                        <td>WiFi6</td>
+                        <td>802.11ax</td>
+                        <td>2.4G/5G</td>
+                        <td>9.6Gbps</td>
+                        <td>低延迟、多设备并发</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 新增：第四部分 1G-5G移动通信发展史 -->
+        <section id="g" class="g-section">
+            <h2>四、移动通信基站 1G → 5G 完整发展史（折叠查看）</h2>
+            <div class="g-item">
+                <div class="g-title">1G 模拟移动通信（大哥大时代）<span>+</span></div>
+                <div class="g-content">
+                    <div class="g-content-inner">
+                        <p>商用时间：1980年代</p>
+                        <p>核心技术：模拟信号、FDMA</p>
+                        <p>代表制式：AMPS、TACS</p>
+                        <p>速率：约2.4kbps</p>
+                        <p>基站形态：宏基站，覆盖广、容量极低</p>
+                        <p>特点：仅支持语音通话，音质差、易窃听、干扰大，代表设备“大哥大”。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="g-item">
+                <div class="g-title">2G 数字语音与短信时代 <span>+</span></div>
+                <div class="g-content">
+                    <div class="g-content-inner">
+                        <p>商用时间：1990年代</p>
+                        <p>核心技术：数字信号、GSM/CDMA</p>
+                        <p>速率：9.6~64kbps（EDGE可达217kbps）</p>
+                        <p>基站：宏基站为主，开始加密通信</p>
+                        <p>突破：诞生短信SMS，通话清晰、安全性提升，手机小型化，移动互联网萌芽。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="g-item">
+                <div class="g-title">3G 移动互联网时代 <span>+</span></div>
+                <div class="g-content">
+                    <div class="g-content-inner">
+                        <p>商用时间：2000年代</p>
+                        <p>制式：WCDMA、CDMA2000、TD-SCDMA</p>
+                        <p>速率：2Mbps~21Mbps（HSPA+）</p>
+                        <p>基站：宏站+分布式天线，支持多媒体</p>
+                        <p>应用：手机上网、图文浏览、视频通话、移动支付起步，真正进入移动互联网。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="g-item">
+                <div class="g-title">4G 高速宽带与流媒体时代 <span>+</span></div>
+                <div class="g-content">
+                    <div class="g-content-inner">
+                        <p>商用时间：2010年代</p>
+                        <p>技术：LTE/LTE-A、OFDMA、MIMO</p>
+                        <p>速率：100Mbps~1Gbps</p>
+                        <p>基站：宏站+微站，覆盖与容量兼顾</p>
+                        <p>变革：高清视频、直播、手游、网约车、扫码支付普及，网速接近家庭宽带。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="g-item">
+                <div class="g-title">5G 万物互联与超低时延时代 <span>+</span></div>
+                <div class="g-content">
+                    <div class="g-content-inner">
+                        <p>商用时间：2019年起</p>
+                        <p>技术：NR、Massive MIMO、网络切片、毫米波</p>
+                        <p>速率：10Gbps+，时延1ms</p>
+                        <p>基站：宏站+微站+皮站，高密度组网</p>
+                        <p>三大场景：eMBB高速率、uRLLC低时延、mMTC海量连接</p>
+                        <p>应用：云游戏、远程医疗、自动驾驶、工业互联网、智慧城市、4K/8K实时传输。</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="color: var(--dark-orange); margin:40px 0 20px; border-bottom:3px solid var(--light-orange); padding-bottom:8px;">五、1G–5G核心参数对比表</h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>代际</th>
+                        <th>信号类型</th>
+                        <th>典型速率</th>
+                        <th>核心能力</th>
+                        <th>基站特点</th>
+                    </tr>
+                    <tr>
+                        <td>1G</td>
+                        <td>模拟</td>
+                        <td>2.4kbps</td>
+                        <td>仅语音</td>
+                        <td>宏站，容量低</td>
+                    </tr>
+                    <tr>
+                        <td>2G</td>
+                        <td>数字</td>
+                        <td>9.6~64kbps</td>
+                        <td>语音+短信</td>
+                        <td>宏站，加密通信</td>
+                    </tr>
+                    <tr>
+                        <td>3G</td>
+                        <td>数字</td>
+                        <td>2~21Mbps</td>
+                        <td>移动互联网</td>
+                        <td>分布式天线</td>
+                    </tr>
+                    <tr>
+                        <td>4G</td>
+                        <td>数字</td>
+                        <td>100Mbps~1Gbps</td>
+                        <td>高清视频/直播</td>
+                        <td>宏站+微站</td>
+                    </tr>
+                    <tr>
+                        <td>5G</td>
+                        <td>数字</td>
+                        <td>10Gbps+</td>
+                        <td>万物互联</td>
+                        <td>超密集组网</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        WiFi网络科普页面｜橙黄色主题响应式网页 手机电脑自适应
+    </footer>
+
+    <script>
+        // 移动端导航菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        menuBtn.addEventListener('click', () => {
+            navMenu.querySelector('ul').classList.toggle('show');
+        })
+
+        // WiFi折叠面板
+        const wifiItems = document.querySelectorAll('.wifi-item');
+        wifiItems.forEach(item => {
+            const title = item.querySelector('.wifi-title');
+            title.addEventListener('click', () => {
+                item.classList.toggle('active');
+                const icon = title.querySelector('span');
+                icon.textContent = item.classList.contains('active') ? '-' : '+';
+            })
+        })
+
+        // 1G-5G折叠面板
+        const gItems = document.querySelectorAll('.g-item');
+        gItems.forEach(item => {
+            const title = item.querySelector('.g-title');
+            title.addEventListener('click', () => {
+                item.classList.toggle('active');
+                const icon = title.querySelector('span');
+                icon.textContent = item.classList.contains('active') ? '-' : '+';
+            })
+        })
+    </script>
+</body>
+</html>
